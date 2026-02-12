@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="bg-black text-white">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>7 Sensi - Gerador VIP</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    #geradorConteudo { display: none; }
+    @media (min-width: 640px) { .max-w-2xl { max-width: 42rem; } }
+    .text-custom-blue { color: #00bfff; }
+    .border-custom-blue { border-color: #00bfff; }
+    .bg-custom-blue { background-color: #00bfff; }
+    
+    .neon-title {
+      text-shadow: 0 0 5px #00bfff, 0 0 10px #00bfff, 0 0 20px #00bfff;
+      animation: blink 2s infinite alternate;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.8; text-shadow: 0 0 2px #00bfff, 0 0 5px #00bfff; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4" style="background: #05000b;">
+
+  <div id="telaLogin" class="w-full max-w-md bg-[#0a0a0f] border border-blue-600/50 rounded-2xl p-8 text-center shadow-2xl shadow-blue-500/20">
+    <h1 class="text-3xl font-black text-custom-blue mb-2 neon-title">🔐 ACESSO VIP</h1>
+    <p class="text-gray-400 text-sm mb-6">Digite sua key para liberar</p>
+    <input id="inputKey" type="text" placeholder="INSIRA A KEY" class="w-full px-4 py-4 bg-black/50 border border-gray-700 rounded-xl text-center text-white font-bold outline-none focus:border-custom-blue mb-4">
+    <button onclick="validarAcesso()" class="w-full py-4 bg-custom-blue hover:bg-blue-600 text-white font-black rounded-xl transition transform active:scale-95">VERIFICAR KEY</button>
+    <p id="msgFeedback" class="mt-4 font-bold text-sm h-5"></p>
+  </div>
+
+  <div id="geradorConteudo" class="w-full max-w-2xl space-y-8 py-10">
+    <div class="text-center">
+      <h1 class="text-4xl font-black text-custom-blue neon-title uppercase">👑 capitão.sensi</h1>
+    </div>
+
+    <div class="flex flex-wrap justify-center gap-3">
+      <a href="https://www.tiktok.com/@capitao.sensi?_r=1&_t=ZS-93qW1c41x5u" target="_blank" class="bg-black border border-white text-white px-4 py-2 rounded-full text-xs font-bold hover:bg-gray-800 transition">TikTok</a>
+      <a href="https://www.instagram.com/capitao.sensi" target="_blank" class="bg-pink-600/20 border border-pink-500 text-white px-4 py-2 rounded-full text-xs font-bold hover:bg-pink-600">Instagram</a>
+      <a href="https://www.youtube.com/@capitaosensi" target="_blank" class="bg-red-600/20 border border-red-500 text-white px-4 py-2 rounded-full text-xs font-bold hover:bg-red-600">YouTube</a>
+    </div>
+
+    <div class="space-y-4">
+      <div class="bg-[#0a0a0f] border border-gray-800 rounded-xl p-6">
+        <label class="block text-lg font-medium mb-4">Sistema Operacional</label>
+        <div class="flex bg-black/30 rounded-lg p-1">
+          <button id="androidBtn" class="w-1/2 py-3 rounded-md font-bold bg-custom-blue text-white">Android</button>
+          <button id="iosBtn" class="w-1/2 py-3 rounded-md font-bold text-gray-400">iOS</button>
+        </div>
+      </div>
+
+      <div class="bg-[#0a0a0f] border border-gray-800 rounded-xl p-6">
+        <label class="block text-lg font-medium mb-4">Modelo do Celular</label>
+        <input id="modelo" type="text" placeholder="Ex: Poco X3" class="w-full px-4 py-3 bg-black/30 border border-gray-700 rounded-lg text-white outline-none">
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <button onclick="gerar('Baixa')" class="bg-blue-900/40 border border-blue-500 py-5 rounded-lg font-bold text-xl transition">Baixa</button>
+        <button onclick="gerar('Média')" class="bg-blue-900/40 border border-blue-500 py-5 rounded-lg font-bold text-xl transition">Média</button>
+        <button onclick="gerar('Alta')" class="bg-blue-900/40 border border-blue-500 py-5 rounded-lg font-bold text-xl transition">Alta</button>
+      </div>
+    </div>
+
+    <div id="loading" class="hidden text-center py-12">
+      <div class="w-16 h-16 border-4 border-gray-800 border-t-blue-500 rounded-full animate-spin mx-auto"></div>
+      <p class="mt-6 text-2xl text-custom-blue font-bold">CALIBRANDO TUDO...</p>
+    </div>
+
+    <div id="resultado" class="hidden space-y-6 pb-20"></div>
+  </div>
+
+  <script>
+    function validarAcesso() {
+      if (document.getElementById('inputKey').value.trim() === 'VIP777') {
+        document.getElementById('msgFeedback').className = "mt-4 font-bold text-sm text-green-500";
+        document.getElementById('msgFeedback').innerText = "senha correta redirecionando...";
+        setTimeout(() => {
+          document.getElementById('telaLogin').style.display = 'none';
+          document.getElementById('geradorConteudo').style.display = 'block';
+        }, 1500);
+      } else {
+        document.getElementById('msgFeedback').className = "mt-4 font-bold text-sm text-red-500";
+        document.getElementById('msgFeedback').innerText = "senha incorreta";
+      }
+    }
+
+    let os = 'Android';
+    document.getElementById('androidBtn').onclick = () => { os = 'Android'; trocar('androidBtn','iosBtn'); }
+    document.getElementById('iosBtn').onclick = () => { os = 'iOS'; trocar('iosBtn','androidBtn'); }
+
+    function trocar(a, i) {
+      document.getElementById(a).classList.add('bg-custom-blue','text-white');
+      document.getElementById(i).classList.remove('bg-custom-blue','text-white');
+      document.getElementById(i).classList.add('text-gray-400');
+    }
+
+    function rand(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+    function randFloat(min, max, dec) { return parseFloat((Math.random() * (max - min) + min).toFixed(dec)); }
+    function escolha(arr) { return arr[rand(0, arr.length-1)]; }
+
+    async function gerar(nivel) {
+      const mod = document.getElementById('modelo').value.trim() || "Dispositivo";
+      document.getElementById('loading').classList.remove('hidden');
+      document.getElementById('resultado').classList.add('hidden');
+      await new Promise(r => setTimeout(r, 3000));
+
+      // Lógica de Sensi original mantida
+      const b = nivel === 'Baixa' ? {g:rand(70,100),pv:rand(70,100),m2:rand(70,100),m4:rand(70,100),awm:rand(15,25),ol:rand(50,70),bt:rand(65,80), dpi:rand(410,520)}
+                : nivel === 'Média' ? {g:rand(120,150),pv:rand(120,150),m2:rand(120,150),m4:rand(120,150),awm:rand(25,35),ol:rand(60,80),bt:rand(60,75), dpi:rand(450,610)}
+                                    : {g:rand(180,200),pv:rand(180,200),m2:rand(180,200),m4:rand(180,200),awm:rand(35,45),ol:rand(70,90),bt:rand(55,70), dpi:rand(620,880)};
+
+      let html = `
+        <div class="bg-[#0a0a0f] border-2 border-custom-blue rounded-xl p-6 text-center shadow-lg">
+          <h2 class="text-2xl font-black text-custom-blue uppercase">Sensi ${nivel} Gerada</h2>
+          <p class="text-gray-400 font-bold">${mod} • ${os}</p>
+        </div>
+
+        <div class="bg-[#0a0a0f] border border-gray-800 rounded-xl p-6">
+          <h3 class="text-xl font-bold text-custom-blue mb-4">⚙️ SENSI DO JOGO</h3>
+          <div class="grid grid-cols-2 gap-4 text-lg">
+            <p>Geral: <b>${b.g}</b></p><p>Ponto Vermelho: <b>${b.pv}</b></p>
+            <p>Mira 2x: <b>${b.m2}</b></p><p>Mira 4x: <b>${b.m4}</b></p>
+            <p>Mira AWM: <b>${b.awm}</b></p><p>Olhadinha: <b>${b.ol}</b></p>
+            <p class="col-span-2 text-center text-custom-blue pt-2 font-black">BOTÃO DE ATIRAR: ${b.bt}%</p>
+          </div>
+        </div>`;
+
+      if(os === 'Android') {
+        html += `
+        <div class="bg-[#0a0a0f] border border-gray-800 rounded-xl p-6 space-y-3">
+          <h3 class="text-xl font-bold text-custom-blue mb-2">📱 SISTEMA & DPI</h3>
+          <p>DPI: <b>${b.dpi}</b></p>
+          <p>Velocidade do Ponteiro: <b>${escolha(['Rápida','Máxima','Normal'])}</b></p>
+          <p>Tamanho da Fonte: <b>${escolha(['Pequena','Muito Pequena'])}</b></p>
+          <p>Escala de Animação: <b>${escolha(['0.5x','Desligada'])}</b></p>
+          <p>Atraso ao Manter Pressionado: <b>Curto</b></p>
+          <p>Tempo de Permanência: <b>${randFloat(0.1, 0.4, 1)}s</b></p>
+          <p>Mouse Grande: <b>Ativado</b></p>
+        </div>
+        <div class="bg-[#0a0a0f] border border-gray-800 rounded-xl p-6 space-y-3">
+          <h3 class="text-xl font-bold text-custom-blue mb-2">⚡ ACESSO COM INTERRUPTOR</h3>
+          <p>Leitura Automática: <b>${randFloat(0.1, 0.6, 2)}s</b></p>
+          <p>Atraso no Primeiro Item: <b>${randFloat(0.1, 0.3, 2)}s</b></p>
+          <p>Número de Leituras: <b>${rand(2, 5)}</b></p>
+          <p>Método de Leitura: <b>Leitura Linear</b></p>
+          <p>Leitura Pontual: <b>Ativada</b></p>
+          <p>Velocidade da Linha: <b>${rand(80, 150)} cm/s</b></p>
+          <p>Ignorar Toques Repetidos: <b>${randFloat(0.01, 0.09, 2)}s</b></p>
+          <p>Destaque da Leitura: <b>Linha Sólida Fina</b></p>
+        </div>
+        <div class="bg-[#0a0a0f] border border-gray-800 rounded-xl p-6 space-y-3">
+          <h3 class="text-xl font-bold text-custom-blue mb-2">🎙️ TALKBACK SECRETAS</h3>
+          <p>Personalizar Gestos: <b>Focar no primeiro item</b></p>
+          <p>Configurações Avançadas: <b>Ativado</b></p>
+          <p>Reduzir Atraso de Título: <b>Ativado</b></p>
+          <p>Filtrar Eventos de Acessibilidade: <b>Tudo Ativado</b></p>
+        </div>`;
+      } else {
+        html += `
+        <div class="bg-[#0a0a0f] border border-gray-800 rounded-xl p-6 space-y-3">
+          <h3 class="text-xl font-bold text-custom-blue mb-2">🍎 AJUSTES IOS VIP</h3>
+          <p>Tamanho do Cursor: <b>${rand(100, 120)}</b></p>
+          <p>Ciclos: <b>${rand(3, 10)}</b></p>
+          <p>Tolerância de Movimento: <b>Mínima</b></p>
+          <p>Toque Adaptado: <b>${randFloat(0.10, 0.25, 2)}s</b></p>
+          <p>Cursor Móvel: <b>Preciso</b></p>
+          <p>Velocidade do Cursor: <b>${rand(110, 120)}</b></p>
+          <p>Seguimento do Cabeça: <b>Ativado (0.01s)</b></p>
+        </div>`;
+      }
+
+      document.getElementById('loading').classList.add('hidden');
+      document.getElementById('resultado').innerHTML = html;
+      document.getElementById('resultado').classList.remove('hidden');
+      document.getElementById('resultado').scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
